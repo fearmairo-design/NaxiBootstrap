@@ -1,0 +1,53 @@
+name: Deploy Naxi Bootstrap to Cloudflare R2
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Upload NaxiBootstrap.exe to R2
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          mkdir -p release
+
+          gh release download "$RELEASE_TAG" \
+            --repo "$REPOSITORY" \
+            --pattern "NaxiBootstrap.exe" \
+            --dir release
+
+      - name: Verify downloaded EXE
+        run: |
+          if [ ! -s release/NaxiBootstrap.exe ]; then
+            echo "ERROR: NaxiBootstrap.exe not found or empty!"
+            exit 1
+          fi
+
+          echo "EXE downloaded successfully."
+          ls -lh release/NaxiBootstrap.exe
+
+      - name: Upload to Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          aws s3 cp release/NaxiBootstrap.exe \
+            s3://naxi-downloads/NaxiBootstrap.exe \
+            --endpoint-url "https://${ACCOUNT_ID}.r2.cloudflarestorage.com" \
+            --content-type "application/vnd.microsoft.portable-executable" \
+            --cache-control "public, max-age=300" \
+            --only-show-errors
+
+          echo "Successfully deployed NaxiBootstrap.exe to Cloudflare R2!"
