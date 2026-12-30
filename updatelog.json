@@ -1,11 +1,26 @@
 [
   {
-    "version": "v2.0.0",
-    "date": "2026-09-19",
+    "version": "v3.0.0",
+    "date": "2026-12-30",
     "new": true,
     "changes": [
+      { "type": "+", "text": "New liquid-glass design — gradient blobs background, translucent sidebar, header bar with current-page label and theme toggle" },
+      { "type": "+", "text": "Customization section — FastFlags, Cursors and Emotes grouped under one tab with segmented sub-tabs" },
+      { "type": "+", "text": "Animated theme switching — a circle of the new theme expands from the theme button, like a view transition" },
+      { "type": "+", "text": "Home redesigned — launch card, quick stats, Quick play, Quick settings, Updates and Subscription cards" },
+      { "type": "~", "text": "News tab removed from the sidebar" },
+      { "type": "~", "text": "Fixed the update loop — version is now taken as the max of assembly and file version, so an already-updated app no longer offers the same update again" },
+      { "type": "~", "text": "Performance fixes — instant tab switching, native scrolling without animation jank, folder-size scans off the UI thread" },
+      { "type": "~", "text": "General stability and performance improvements" }
+    ]
+  },
+  {
+    "version": "v2.0.0",
+    "date": "2026-09-19",
+    "new": false,
+    "changes": [
       { "type": "+", "text": "Major release v2.0.0 — stable milestone with all v1.9.0 features promoted to release" },
-      { "type": "+", "text": "New UI and much more!" },
+      { "type": "~", "text": "Version bumped to 2.0.0 across assembly (FileVersion / AssemblyVersion / InformationalVersion)" },
       { "type": "~", "text": "General stability and performance improvements" }
     ]
   },
